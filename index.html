@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="barlow.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="dm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="road.css">
+<link rel="stylesheet" href="road.css?v=2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Seraph Nexus">
 <meta property="og:title" content="Transport &amp; Toll.io: Tycoon">
@@ -24,7 +24,8 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":["VideoGame","MobileApplication"],"name":"Transport & Toll.io: Tycoon","alternateName":"Transport and Toll.io","url":"https://seraphnexus.github.io/","image":"https://seraphnexus.github.io/icon.png","description":"An offline idle traffic game where you build a toll plaza and expand into roadside services, cargo and airports.","applicationCategory":"GameApplication","genre":["Simulation","Strategy"],"operatingSystem":["iOS 15.0 or later","iPadOS","Android"],"gamePlatform":["iPhone","iPad","Android"],"author":{"@type":"Organization","name":"Seraph Nexus","url":"https://seraphnexus.github.io/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":["https://apps.apple.com/app/id6849161716","https://play.google.com/store/apps/details?id=com.seraphnexus.transportandtollio"],"sameAs":["https://apps.apple.com/us/app/transport-toll-io-tycoon/id6849161716","https://play.google.com/store/apps/details?id=com.seraphnexus.transportandtollio"],"screenshot":["https://seraphnexus.github.io/pinkx.jpg","https://seraphnexus.github.io/port.jpg","https://seraphnexus.github.io/land.jpg"]}
 </script>
-<script defer src="road.js"></script>
+<script defer src="motion.js"></script>
+<script defer src="road.js?v=2"></script>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -44,9 +45,10 @@
 </div></header>
 <main id="main">
 <section id="overview" class="hero" aria-label="Overview">
-<img class="art" src="plaza.png" alt="Illustration of the toll gates in cherry blossom season, rain, snow and at night" fetchpriority="high" width="1024" height="500">
+<div class="scenery"><div class="landscape"><img class="art" src="plaza.png" alt="Illustration of the toll gates in cherry blossom season, rain, snow and at night" fetchpriority="high" width="1024" height="500"><div class="weather" aria-hidden="true"></div></div></div>
+<button type="button" class="motion-toggle" hidden aria-label="Pause weather animation" title="Pause weather animation"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
 <div class="wrap hero-body">
-<div class="copy">
+<div class="copy intro">
 <div class="eyebrow"><i class="stripes"></i>Idle traffic tycoon</div>
 <h1 aria-label="Transport &amp; Toll.io: Tycoon">Transport<br><em>&amp; Toll.io</em></h1>
 <p>Start with one toll booth. Keep traffic moving as you expand into shipping and air travel.</p>
@@ -70,6 +72,7 @@
 <a href="wash.jpg"><img loading="lazy" src="wash.jpg" width="1600" height="900" alt="Car wash and fuel pumps near the plaza"><span>Roadside services</span></a>
 <a href="ten.jpg"><img loading="lazy" src="ten.jpg" width="1600" height="900" alt="All ten toll booths open on the highway"><span>Ten lanes</span></a>
 </div>
+<div class="route" aria-hidden="true"><div class="lane"><div class="car"><svg viewBox="0 0 40 22"><rect x="5" width="8" height="22" rx="2" fill="#030912"/><rect x="27" width="8" height="22" rx="2" fill="#030912"/><path fill="#ffcb39" d="M2 3Q0 11 2 19L29 20Q40 20 40 14V8Q40 2 29 2Z"/><path fill="#182c40" d="M7 5l5 2v8l-5 2zM24 6l6-2q3 7 0 14l-6-2zM12 4h13l-4 2h-6zM12 18h13l-4-2h-6z"/><path stroke="white" stroke-width="2.5" d="M37 6v3m0 4v3"/><path stroke="#ff5a45" stroke-width="2.5" d="M2 5v4m0 4v4"/></svg></div></div></div>
 </section>
 <section class="wrap faq" id="faq">
 <div><h2><i class="stripes"></i>FAQ</h2><a class="help" href="support.html">Game support <svg class="line"><use href="#arrow"/></svg></a></div>

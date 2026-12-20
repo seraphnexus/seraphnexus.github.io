@@ -1,31 +1,68 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Transport &amp; Toll.io · Game support · Seraph Nexus</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f6f9f8;color:#192f40;font:17px/1.58 system-ui,sans-serif}
-header{background:#172b3e;color:#fff;border-bottom:5px solid #76cfb3}
-main,header div,footer{max-width:44rem;margin:auto;padding:1.7rem 6vw}header div{padding-block:2.4rem}
-small{color:#ffca75;letter-spacing:.13em;font-weight:700}h1,h2,h3{line-height:1.18;letter-spacing:-.025em}
-h1{font-size:clamp(2rem,7vw,3.2rem);margin:.6rem 0}h2{font-size:1.5rem;margin:0}p{margin:.6rem 0}
-a{color:#006551;text-underline-offset:.2em;overflow-wrap:anywhere}section{padding:1.7rem 0;border-bottom:1px solid #cddbd8}
-section:first-child{padding-top:0}.button{display:inline-block;color:white;background:#096653;border-radius:.7rem;text-decoration:none;padding:.7rem 1rem;font-weight:650;margin:.5rem 0}
-summary{cursor:pointer;font-weight:650;padding:.8rem 0}details{border-bottom:1px solid #dde6e4}footer{padding-top:0;font-size:.9rem}
-#report{scroll-margin-top:1rem}a:focus-visible,summary:focus-visible{outline:3px solid #ce8004;outline-offset:4px}
-</style></head><body><header><div><small><a href="/" style="color:inherit">SERAPH NEXUS</a></small>
-<h1>Transport &amp; Toll.io</h1>Game support for iPhone, iPad and Android</div></header>
-<main><section><h2>Download Transport &amp; Toll.io: Tycoon</h2>
-<p>Play free on <a href="https://apps.apple.com/app/id6849161716">iPhone and iPad</a> or <a href="https://play.google.com/store/apps/details?id=com.seraphnexus.transportandtollio">Android</a>. <a href="/">See gameplay</a></p></section>
-<section><h2>Need help with your plaza?</h2>
-<p>Email <a href="mailto:codex2studios@gmail.com?subject=Transport%20and%20Toll%20support">codex2studios@gmail.com</a>. Tell us what happened, your device model and the game version if you know it. Please leave out passwords, save codes and personal details.</p>
-<p><a href="#report">Report an ad</a> · <a href="privacy.html">Privacy policy</a></p></section>
-<section id="report"><h2>Report an ad</h2>
-<p>If an ad was inappropriate, misleading, hard to close or unsuitable for your age, let us know. Include the advertiser or game name if visible, the approximate time and your time zone. Please don’t reopen the ad to look for details.</p>
-<a class="button" href="mailto:codex2studios@gmail.com?subject=Transport%20and%20Toll%20ad%20report&amp;body=What%20happened%3F%0A%0AAdvertiser%20if%20known%3A%20%0AApproximate%20time%20and%20time%20zone%3A%20%0ADevice%3A%20">Email an ad report</a>
-<p>If your mail app doesn’t open, send your report to <strong>codex2studios@gmail.com</strong>. We use your email and report to investigate and reply.</p></section>
-<section><h2>Common questions</h2>
+<title>Player support · Transport &amp; Toll.io: Tycoon · Seraph Nexus</title>
+<meta name="description" content="Get help with Transport &amp; Toll.io: Tycoon on iPhone, iPad and Android. Ask about your save, report an ad or contact Seraph Nexus.">
+<meta name="theme-color" content="#08121e">
+<link rel="canonical" href="https://seraphnexus.github.io/support.html">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="barlow.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="road.css?v=2">
+<script defer src="motion.js"></script>
+</head>
+<body class="support">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<symbol id="wing" viewBox="0 0 52 42"><path fill="currentColor" d="M0 3h17l9 10 9-10h17L41 15H30l-4 5-4-5H11zM8 18h13l5 6 5-6h13L26 39z"/><path fill="#fff" d="m26 0 5 5-5 5-5-5z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</defs>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a class="brand" href="./" aria-label="Seraph Nexus home"><svg aria-hidden="true"><use href="#wing"/></svg>Seraph Nexus</a>
+<nav id="nav" aria-label="Main"><a href="./">Overview</a><a href="./#gameplay">Gameplay</a><a href="#questions">FAQ</a><a href="support.html" aria-current="page">Support</a></nav>
+<a href="./#download" class="cta" id="get"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Play free</a>
+<button aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation" id="menu"><svg class="line" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+</div></header>
+<main id="main">
+<section class="hero">
+<div class="scenery"><div class="landscape"><img class="art" src="plaza.png" alt="Illustration of the toll gates in cherry blossom season, rain, snow and at night" fetchpriority="high" width="1024" height="500"><div class="weather" aria-hidden="true"></div></div></div>
+<button type="button" class="motion-toggle" hidden aria-label="Pause weather animation" title="Pause weather animation"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+<div class="wrap hero-body">
+<div class="intro">
+<div class="eyebrow"><i class="stripes"></i>Transport &amp; Toll.io: Tycoon</div>
+<h1>Player <em>support</em></h1>
+<p>Get help with your game on iPhone, iPad or Android.</p>
+</div></div>
+</section>
+<div class="wrap assist">
+<div class="contact">
+<section>
+<h2><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>Contact us</h2>
+<p>Tell us what happened, your device model and the game version if you know it. Leave out passwords, save codes and personal details.</p>
+<a class="cta" href="mailto:seraphnexus.help@gmail.com?subject=Transport%20%26%20Toll.io%20%E2%80%94%20Game%20support&amp;body=What%20happened%3F%0A%0ADevice%20model%3A%20%0AGame%20version%20%28if%20known%29%3A%20">Email support <svg class="line"><use href="#arrow"/></svg></a>
+<div class="email-row"><a id="address" href="mailto:seraphnexus.help@gmail.com?subject=Transport%20%26%20Toll.io%20%E2%80%94%20Game%20support&amp;body=What%20happened%3F%0A%0ADevice%20model%3A%20%0AGame%20version%20%28if%20known%29%3A%20">seraphnexus.help@gmail.com</a><button id="copy" hidden title="Copy email address" aria-label="Copy email address"><svg class="line" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5q0-2-2-2H5q-2 0-2 2v8q0 2 2 2"/></svg></button><span role="status" id="copied"></span></div>
+</section>
+<section id="report">
+<h2><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V4c6-6 8 5 16-1v11c-8 6-10-5-16 1"/></svg>Report an ad</h2>
+<p>Was an ad inappropriate, misleading or hard to close? Include the advertiser if you remember it, the approximate time and your time zone. Please don’t reopen the ad.</p>
+<a class="help" href="mailto:seraphnexus.help@gmail.com?subject=Transport%20and%20Toll%20ad%20report&amp;body=What%20happened%3F%0A%0AAdvertiser%20if%20known%3A%20%0AApproximate%20time%20and%20time%20zone%3A%20%0ADevice%3A%20">Email an ad report <svg class="line"><use href="#arrow"/></svg></a>
+<p class="note">We use your report and email to investigate and reply.</p>
+</section>
+</div>
+<section class="questions" id="questions">
+<h2><i class="stripes"></i>Common questions</h2>
 <details open><summary>Where do I start?</summary><p>Build your free booth. Cars pay automatically. Tap Toll Upgrades to change the fare or improve how quickly cars get through.</p></details>
 <details><summary>Where is my progress?</summary><p>Progress saves automatically on your device. If your plaza looks different after an update, avoid resetting progress, deleting the game or importing another save. Contact us with the last upgrade you remember.</p></details>
 <details><summary>Why can’t I watch a video?</summary><p>Videos are optional and need an internet connection. In Boosters, look for Earn Diamonds. A completed video earns five diamonds. You can earn two video rewards per UTC day, at least five minutes apart. A video may not always be available.</p></details>
 <details><summary>How do I change ad preferences?</summary><p>Open Settings and look for Ad privacy choices where available. You can also read the privacy policy in Settings, even when offline.</p></details>
-</section></main><footer>© 2026 Seraph Nexus · <a href="privacy.html">Privacy policy</a></footer></body></html>
+</section></div>
+<div class="wrap back-game"><img src="icon.png" width="56" height="56" alt=""><div><h3>Transport &amp; Toll.io: Tycoon</h3><p>Play free on <a href="https://apps.apple.com/app/id6849161716">iPhone and iPad</a> or <a href="https://play.google.com/store/apps/details?id=com.seraphnexus.transportandtollio">Android</a>.</p></div><a class="help" href="./#gameplay">See gameplay <svg class="line"><use href="#arrow"/></svg></a></div>
+</main>
+<footer><div class="wrap foot"><a href="./" class="brand"><svg aria-hidden="true"><use href="#wing"/></svg>Seraph Nexus</a><small>© 2026 Seraph Nexus</small>
+<div><a href="./">Game</a><a href="privacy.html">Privacy</a><a href="https://www.youtube.com/@Seraph-Nexus">YouTube ↗</a></div></div></footer>
+</body></html>

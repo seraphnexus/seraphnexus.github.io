@@ -6,18 +6,10 @@ const dialog = $('#overlay');
 const caption = $('#caption');
 const content = $('.content');
 const pager = $('.pager');
-const menu = $('#menu');
 const nav = $('#nav');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let current = 0;
-function menuState(open) {
-  nav.classList.toggle('open', open);
-  menu.setAttribute('aria-expanded', String(open));
-}
-menu.addEventListener('click', () => menuState(!nav.classList.contains('open')));
-document.addEventListener('click', e => { if (!menu.contains(e.target)) menuState(false); });
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && nav.classList.contains('open')) { menuState(false);menu.focus(); }
+document.addEventListener('keydown',e=>{
   if (!dialog.open || pager.hidden) return;
   if (e.key === 'ArrowRight') showImage(current + 1);
   if (e.key === 'ArrowLeft') showImage(current - 1);
@@ -34,6 +26,8 @@ function markSection(){
 window.addEventListener('scroll', markSection, {passive:true});
 markSection();
 function updateControls(){
+  const distance = Math.max(1,track.scrollWidth-track.clientWidth);
+  $('.lane').style.setProperty('--progress', Math.min(100, Math.max(0,100*track.scrollLeft/distance))+'%');
   $('.controls .prev').disabled = track.scrollLeft <= 2;
   $('.controls .next').disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
 }
@@ -49,6 +43,7 @@ updateControls();
 function openViewer(title, node, gallery=false){
   caption.textContent = title;
   content.replaceChildren(node);
+  if(gallery && !motion.matches) node.animate([{opacity:.5, transform:'scale(.98)'},{opacity:1,transform:'scale(1)'}],{duration:220,easing:'ease-out'});
   pager.hidden = !gallery;
   if(!dialog.open) dialog.showModal();
 }
@@ -56,6 +51,7 @@ function showImage(index){
   current = (index + items.length) % items.length;
   const el = items[current];
   const img = new Image();
+  img.width=1600; img.height=900;
   img.src = el.href;
   img.alt = el.firstElementChild.alt;
   $('.pager span').textContent = (current+1)+' / '+items.length;

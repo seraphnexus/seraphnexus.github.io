@@ -130,3 +130,113 @@ details p{margin-right:15px;font-size:15px}.foot div{margin:0;gap:21px;flex-basi
 @media(max-width:360px){.content .stores{--height:12.1vw}}
 @media(max-width:740px) and (min-width:666px){#watch small{display:none}.art{object-position:46% 50%}}
 @media(min-width:666px){.hero:after{bottom:-1px}}
+
+/* Keep the weather and lights in the same coordinate space as the plaza. */
+.scenery{position:absolute;inset:0 0 0 auto;width:80%;overflow:hidden;z-index:-2;pointer-events:none;container-type:size;--x:54%;--y:53%}
+.landscape{position:absolute;inset:0}
+.scenery .art{position:static;width:100%;height:100%;object-position:var(--x) var(--y)}
+.weather,.motion-toggle{display:none}
+@supports(width:1cqh){
+.landscape{width:max(100%,204.8cqh);aspect-ratio:1024/500;inset:var(--y) auto auto var(--x);transform:translate(calc(-1 * var(--x)),calc(-1 * var(--y)))}
+.weather,.weather div{position:absolute;inset:0;display:block;overflow:hidden}
+.motion-toggle:not([hidden]){display:grid;place-items:center;position:absolute;right:clamp(16px,3vw,50px);top:22px;width:42px;height:42px;border-radius:50%;border:1px solid #ffffff65;background:#07131fc9;z-index:2;backdrop-filter:blur(6px)}
+}
+.motion-toggle svg{width:18px;height:18px;stroke-width:3}
+.weather i{position:absolute;top:0;animation:drift 5s linear infinite;opacity:0}
+.petals{clip-path:polygon(0 0,33% 0,14% 100%,0 100%)}
+.rain{clip-path:polygon(33.5% 0,57.5% 0,38% 100%,14% 100%)}
+.snow{clip-path:polygon(58% 0,83.5% 0,64.5% 100%,38% 100%)}
+.petals i{width:1.1%;height:1.4%;background:#ffc0df;border-radius:15% 80%;box-shadow:0 0 3px #fe7396;animation-name:flutter}
+.rain i{width:1.5px;height:6.5%;background:linear-gradient(#a1dfff00,#c6ebff);animation-name:shower}
+.snow i{width:.56%;aspect-ratio:1;background:white;border-radius:50%;box-shadow:0 0 4px #ebf8ff}
+.weather .lamp{width:11%;aspect-ratio:1;background:radial-gradient(#fff6c9,#ffb51e66 24%,transparent 66%);animation:glow 3.8s ease-in-out infinite alternate}
+.weather.paused i,.weather.away i,body:has(dialog[open]) .weather i{animation-play-state:paused}
+@keyframes drift{0%{transform:translate(0,-1cqh) scale(var(--size))}15%,78%{opacity:.88}45%{transform:translate(-3cqh,48cqh) scale(var(--size))}100%{transform:translate(-14cqh,101cqh) scale(var(--size))}}
+@keyframes shower{0%{transform:translate(0,-8cqh) rotate(19deg) scaleY(var(--size))}10%,80%{opacity:.65}100%{transform:translate(-37cqh,102cqh) rotate(19deg) scaleY(var(--size))}}
+@keyframes flutter{0%{transform:translate(0,-3cqh)}10%,83%{opacity:.94}40%{transform:translate(9cqh,37cqh) rotate(175deg) scale(var(--size))}75%{transform:translate(2cqh,72cqh) rotate(280deg) scaleY(.6)}100%{transform:translate(7cqh,103cqh) rotate(480deg)}}
+@keyframes glow{from{transform:translate(-50%,-50%) scale(.55);opacity:.15}to{transform:translate(-50%,-50%) scale(1.12);opacity:.7}}
+@media(min-width:1800px){.scenery{width:76%;--x:55%;--y:45%}}
+@media(max-width:1050px){.scenery{--x:55%;--y:50%}}
+@media(max-width:740px) and (min-width:666px){.scenery{--x:46%}}
+@media(max-width:665px){.scenery{width:100%;height:var(--pic);--x:45%;--y:40%}.motion-toggle:not([hidden]){top:12px;width:38px;height:38px}}
+/* Navigation, entrances and the gallery road */
+@keyframes enter{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes roll-in{from{opacity:.25;translate:-20px 0}to{opacity:1;translate:0 0}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slide{from{opacity:0;translate:0 -9px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+.intro>*{animation:enter .58s cubic-bezier(.2,.78,.22,1) backwards}
+.intro h1{animation-name:roll-in;animation-delay:55ms}
+.intro p{animation-delay:110ms}.intro .stores{animation-delay:160ms}.intro .perks{animation-delay:210ms}
+#watch{animation:fade .5s .25s backwards}
+dialog[open] .viewer{animation:enter .26s cubic-bezier(.2,.78,.22,1)}
+dialog[open]::backdrop{animation:fade .2s}
+nav.open{animation:slide .22s ease-out}
+nav a[aria-current]:after{animation:fade .3s}
+details[open] p{animation:enter .27s}
+}
+@media(prefers-reduced-motion:reduce){.weather,.motion-toggle:not([hidden]){display:none}}
+summary:after,.help svg,.round svg,.track svg,#watch span,.cta svg{transition:transform .28s cubic-bezier(.24,.8,.21,1)}
+details[open] summary:after{content:"+";transform:rotate(135deg)}
+@media(hover:hover){
+.help:hover svg,.next:hover:enabled svg,.contact .cta:hover svg{transform:translateX(3px)}
+.prev:hover:enabled svg{transform:translateX(-3px) rotate(180deg)}
+#watch:hover span,.track a:hover svg{transform:scale(1.09)}
+.motion-toggle:hover,.email-row button:hover,summary:hover{color:var(--gold)}
+}
+.cta:active,.round:enabled:active,.stores a:active{transform:scale(.97)}
+.route{position:relative;margin-top:25px;padding:0 18px;background:repeating-linear-gradient(90deg,#879cb565 0 12px,transparent 12px 23px) center/100% 2px no-repeat}
+.lane{height:20px;position:relative}
+.car{position:absolute;width:35px;top:50%;left:var(--progress,0%);transform:translate(-50%,-50%);filter:drop-shadow(0 2px 3px #020811)}
+.content img{aspect-ratio:16/9;object-fit:contain}
+/* Player support */
+.support .hero-body{min-height:0;padding-block:clamp(62px,6.2vw,105px)}
+.support h1{font-size:clamp(62px,6.3vw,102px);margin-block:18px 21px}
+.support .hero p{font-size:clamp(17px,1.3vw,21px);color:#e2ebf8}
+.support .hero:after{background:linear-gradient(0deg,var(--ink),transparent 36%),linear-gradient(96deg,#08121e 23%,#08121ee6 40%,#08121e55 66%,transparent 88%)}
+.support .scenery{--y:49%;width:76%}
+.assist{display:grid;grid-template-columns:40% 1fr;gap:9%;padding-block:55px 64px}
+.assist h2{font-size:clamp(32px,2.65vw,44px);gap:14px}
+.assist h2 .line{width:.88em;height:.88em;color:var(--gold)}
+.contact p,.back-game p{color:var(--muted);line-height:1.65;margin-top:16px}
+.contact .cta{margin:22px 0 0;width:fit-content}
+.email-row{display:flex;align-items:center;gap:6px;position:relative;width:fit-content;margin-top:10px}
+.email-row a{font-weight:650;overflow-wrap:anywhere}
+.email-row button{padding:11px;color:var(--muted)}
+.email-row svg{width:18px;height:18px}
+#copied:not(:empty){position:absolute;right:0;bottom:100%;background:#203448;color:white;font-size:14px;border-radius:6px;padding:4px 10px}
+#report{border-top:1px solid var(--line);margin-top:25px;padding-top:36px}
+#report:target h2{color:var(--gold)}
+.contact .help{margin-top:15px}
+.contact .note{font-size:14px;margin-top:9px}
+.support .questions h2{margin-bottom:15px}
+.support .questions,.contact section{scroll-margin-top:28px}
+.back-game{padding-block:28px;display:flex;align-items:center;gap:18px;border-block:1px solid var(--line)}
+.back-game img{border-radius:13px}
+.back-game .help{margin:0 0 0 auto}
+.back-game p{margin:1px 0 0;font-size:15px}
+.back-game p a,.email-row a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffffff55}
+@media(max-width:900px){
+.assist{gap:6%;grid-template-columns:43% 1fr}
+.support .hero p{max-width:21em}
+}
+@media(max-width:800px){
+.assist{display:flex;flex-direction:column;gap:38px;padding-block:32px 46px}
+.support .questions{padding-top:35px;border-top:1px solid var(--line)}
+.support h1{font-size:56px}
+.back-game{flex-wrap:wrap}
+}
+@media(max-width:665px){
+.support .scenery{width:100%}
+.support .hero{--pic:clamp(165px,46vw,245px)}
+.support .hero-body{padding:calc(var(--pic) - 38px) 0 0;text-align:center;justify-content:center}
+.support .hero:after{background:linear-gradient(180deg,transparent 15%,var(--ink) 98%)}
+.support h1{font-size:min(10.9vw,65px);margin-block:14px 16px}
+.support .hero p{margin-inline:auto;font-size:16px;max-width:19em}
+.contact h2,.support .questions h2{font-size:30px}
+.contact p{margin-top:12px}
+.email-row{font-size:15px}
+.back-game{column-gap:11px}.back-game img{width:42px;height:42px;border-radius:10px}
+.back-game h3{font-size:16px}.back-game p{font-size:14px}.back-game .help{margin-left:53px}
+.route{margin-top:15px}.car{width:30px}
+}
