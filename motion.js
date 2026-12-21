@@ -40,12 +40,81 @@
   const toggle = document.querySelector('.motion-toggle');
   let paused = false;
   try { paused = localStorage.getItem('weather-paused') === 'yes'; } catch {}
+  const reel = document.querySelector('.reel');
+  const setPlayback = reel ? setupReel() : null;
   function renderMotion() {
     toggle.hidden = motion.matches;
     layer.classList.toggle('paused',paused);
-    toggle.title = (paused ? 'Play' : 'Pause') + ' weather animation';
+    if (reel) setPlayback(paused || motion.matches);
+    toggle.title = (paused ? 'Play' : 'Pause') + (reel ? ' scene previews' : ' weather animation');
     toggle.setAttribute('aria-label',toggle.title);
     toggle.querySelector('path').setAttribute('d',paused?'M6 4L19 12L6 20Z':'M8 5v14M16 5v14');
+  }
+  // Keep gameplay muted and only decode the active shot while the banner is visible.
+  function setupReel() {
+    const hero = document.querySelector('.hero');
+    const scenes = [...hero.querySelectorAll('.scene')];
+    const switches = [...reel.querySelectorAll('.scene-buttons button')];
+    const title = reel.querySelector('.scene-title');
+    const overlay = document.querySelector('#overlay');
+    let active = 0, inView = false, stopped = false;
+    if (navigator.connection?.saveData) paused = true;
+    function sync() {
+      const hold = stopped || !inView || document.hidden || overlay.open;
+      reel.classList.toggle('hold', hold);
+      scenes.forEach((el,i) => {
+        const video = el.querySelector('video');
+        if (!video) return;
+        if (i !== active || hold) {
+          video.pause();
+          return;
+        }
+        if (!video.src) video.src = video.dataset.file;
+        video.muted = true;
+        video.play().catch(err => {
+          if (err.name === 'NotAllowedError' && active === i) {
+            paused = true;
+            renderMotion();
+          }
+        });
+      });
+    }
+    function change(next) {
+      if (active === next) return;
+      hero.classList.toggle('cut', stopped);
+      const old = active;
+      active = next;
+      scenes.forEach((scene,i) => {
+        scene.classList.toggle('active',i===active);
+        scene.classList.toggle('previous',i===old);
+        switches[i].setAttribute('aria-pressed', String(i===active));
+      });
+      layer.classList.toggle('covered',active!==0);
+      title.textContent=switches[active].getAttribute('aria-label');
+      const video=scenes[active].querySelector('video');
+      if (video && video.readyState >= 1) video.currentTime=0;
+      sync();
+    }
+    switches.forEach((button,i)=>{
+      button.addEventListener('click',()=>change(i));
+      button.addEventListener('animationend',event=>{
+        if(event.animationName==='shot-progress' && i===active) change((i+1)%scenes.length);
+      });
+    });
+    document.addEventListener('visibilitychange',sync);
+    new MutationObserver(sync).observe(overlay,{attributes:true,attributeFilter:['open']});
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry])=>{
+        inView=entry.isIntersecting;
+        sync();
+      }).observe(hero);
+    } else inView=true;
+    reel.hidden=false;
+    return value=>{
+      stopped=value;
+      hero.classList.toggle('still',value);
+      sync();
+    };
   }
   toggle.onclick = () => {
     paused = !paused;
@@ -77,13 +146,14 @@
       for (const entry of entries) {
         if (entry.target === layer) layer.classList.toggle('away',!entry.isIntersecting);
         else if (entry.isIntersecting) {
-          if (!motion.matches) entry.target.animate([{opacity:.3,transform:'translateY(16px)'},{opacity:1,transform:'translateY(0)'}],{duration:480,easing:'cubic-bezier(.22,1,.36,1)'});
+          if(entry.target.classList.contains('steps')) entry.target.classList.add('arrived');
+          if (!motion.matches && !paused) entry.target.animate([{opacity:.3,transform:'translateY(16px)'},{opacity:1,transform:'translateY(0)'}],{duration:480,easing:'cubic-bezier(.22,1,.36,1)'});
           visible.unobserve(entry.target);
         }
       }
     });
     visible.observe(layer);
-    document.querySelectorAll('.gallery,.faq,.contact section,.support .questions,.back-game').forEach(el=>visible.observe(el));
+    document.querySelectorAll('.gallery,.steps,.faq,.contact section,.support .questions,.back-game').forEach(el=>visible.observe(el));
   }
   // Keep the native disclosure keyboard controls and allow fast taps to reverse direction.
   document.querySelectorAll('details').forEach(details=>{

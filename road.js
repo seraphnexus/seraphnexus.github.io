@@ -17,10 +17,12 @@ document.addEventListener('keydown',e=>{
 function markSection(){
   let section = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2 ? '#faq' :
     $('#faq').getBoundingClientRect().top < innerHeight * .45 ? '#faq' :
+    $('#how-to-play').getBoundingClientRect().top < innerHeight * .45 ? '#how-to-play' :
     $('#gameplay').getBoundingClientRect().top < innerHeight * .45 ? '#gameplay' : '#overview';
   nav.querySelectorAll('a').forEach(link => {
-    if (link.hash === section) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
+    if (link.hash === section) {
+      if (!link.hasAttribute('aria-current')) link.setAttribute('aria-current','location');
+    } else if(link.hasAttribute('aria-current')) link.removeAttribute('aria-current');
   });
 }
 window.addEventListener('scroll', markSection, {passive:true});

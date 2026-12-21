@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Transport &amp; Toll.io: Tycoon for iOS &amp; Android | Seraph Nexus</title>
-<meta name="description" content="Download Transport &amp; Toll.io: Tycoon by Seraph Nexus for free on iPhone, iPad and Android. Run a toll plaza, grow a transport network and play offline.">
+<title>Transport &amp; Toll.io: Tycoon – Offline Idle Game for iOS &amp; Android</title>
+<meta name="description" content="Play a free offline tycoon game on iPhone, iPad and Android. Tap to upgrade your toll plaza, manage traffic and build a cargo port and airport in Transport &amp; Toll.io.">
 <meta name="theme-color" content="#08121e">
 <meta name="apple-itunes-app" content="app-id=6849161716">
 <link rel="canonical" href="https://seraphnexus.github.io/">
@@ -12,20 +12,20 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" href="barlow.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="dm.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="road.css?v=2">
+<link rel="stylesheet" href="road.css?v=3">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Seraph Nexus">
 <meta property="og:title" content="Transport &amp; Toll.io: Tycoon">
-<meta property="og:description" content="From one toll booth to a busy airport. Play free on iPhone, iPad and Android.">
+<meta property="og:description" content="Turn one toll booth into a transport network in this free idle game for iPhone, iPad and Android.">
 <meta property="og:url" content="https://seraphnexus.github.io/">
 <meta property="og:image" content="https://seraphnexus.github.io/plaza.png">
 <meta property="og:image:alt" content="Toll plaza artwork across blossom season, rain, snow and night">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":["VideoGame","MobileApplication"],"name":"Transport & Toll.io: Tycoon","alternateName":"Transport and Toll.io","url":"https://seraphnexus.github.io/","image":"https://seraphnexus.github.io/icon.png","description":"An offline idle traffic game where you build a toll plaza and expand into roadside services, cargo and airports.","applicationCategory":"GameApplication","genre":["Simulation","Strategy"],"operatingSystem":["iOS 15.0 or later","iPadOS","Android"],"gamePlatform":["iPhone","iPad","Android"],"author":{"@type":"Organization","name":"Seraph Nexus","url":"https://seraphnexus.github.io/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":["https://apps.apple.com/app/id6849161716","https://play.google.com/store/apps/details?id=com.seraphnexus.transportandtollio"],"sameAs":["https://apps.apple.com/us/app/transport-toll-io-tycoon/id6849161716","https://play.google.com/store/apps/details?id=com.seraphnexus.transportandtollio"],"screenshot":["https://seraphnexus.github.io/pinkx.jpg","https://seraphnexus.github.io/port.jpg","https://seraphnexus.github.io/land.jpg"]}
+{"@context":"https://schema.org","@type":["VideoGame","MobileApplication"],"name":"Transport & Toll.io: Tycoon","alternateName":"Transport and Toll.io","url":"https://seraphnexus.github.io/","image":"https://seraphnexus.github.io/icon.png","description":"A free offline idle game for iPhone, iPad and Android. Manage highway traffic, upgrade toll booths and expand into cargo shipping and air travel.","applicationCategory":"GameApplication","genre":["Idle","Tycoon","Simulation","Strategy"],"operatingSystem":["iOS 15.0 or later","iPadOS","Android"],"gamePlatform":["iPhone","iPad","Android"],"author":{"@type":"Organization","name":"Seraph Nexus","url":"https://seraphnexus.github.io/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"installUrl":["https://apps.apple.com/app/id6849161716","https://play.google.com/store/apps/details?id=com.seraphnexus.transportandtollio"],"sameAs":["https://apps.apple.com/us/app/transport-toll-io-tycoon/id6849161716","https://play.google.com/store/apps/details?id=com.seraphnexus.transportandtollio"],"screenshot":["https://seraphnexus.github.io/pinkx.jpg","https://seraphnexus.github.io/port.jpg","https://seraphnexus.github.io/land.jpg"],"inLanguage":"en","publisher":{"@type":"Organization","name":"Seraph Nexus","url":"https://seraphnexus.github.io/"}}
 </script>
-<script defer src="motion.js"></script>
-<script defer src="road.js?v=2"></script>
+<script defer src="motion.js?v=3"></script>
+<script defer src="road.js?v=3"></script>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -39,19 +39,32 @@
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href="#overview" aria-label="Seraph Nexus home"><svg aria-hidden="true"><use href="#wing"/></svg>Seraph Nexus</a>
-<nav id="nav" aria-label="Main"><a href="#overview" aria-current="location">Overview</a><a href="#gameplay">Gameplay</a><a href="#faq">FAQ</a><a href="support.html">Support<svg class="line" aria-hidden="true"><path d="M4 14 14 4M5 4h9v9"/></svg></a></nav>
+<nav id="nav" aria-label="Main"><a href="#overview" aria-current="location">Overview</a><a href="#gameplay">Gameplay</a><a href="#how-to-play">How to play</a><a href="#faq">FAQ</a><a href="support.html">Support<svg class="line" aria-hidden="true"><path d="M4 14 14 4M5 4h9v9"/></svg></a></nav>
 <a href="#download" class="cta" id="get"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Play free</a>
 <button aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation" id="menu"><svg class="line" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
 </div></header>
 <main id="main">
 <section id="overview" class="hero" aria-label="Overview">
-<div class="scenery"><div class="landscape"><img class="art" src="plaza.png" alt="Illustration of the toll gates in cherry blossom season, rain, snow and at night" fetchpriority="high" width="1024" height="500"><div class="weather" aria-hidden="true"></div></div></div>
-<button type="button" class="motion-toggle" hidden aria-label="Pause weather animation" title="Pause weather animation"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+<div class="scenery"><div class="scene opening active"><div class="landscape"><img class="art" src="plaza.png" alt="Illustration of the toll gates in cherry blossom season, rain, snow and at night" fetchpriority="high" width="1024" height="500"><div class="weather" aria-hidden="true"></div></div></div>
+<div class="scene"><video poster="pinkx.jpg" data-file="rush-hour.mp4" muted playsinline preload="none" aria-hidden="true"></video></div>
+<div class="scene"><video poster="port.jpg" data-file="harbor.mp4" muted playsinline preload="none" aria-hidden="true"></video></div>
+<div class="scene"><video poster="land.jpg" data-file="runway.mp4" muted playsinline preload="none" aria-hidden="true"></video></div>
+</div>
+<div class="reel" hidden role="group" aria-label="Gameplay preview">
+<div class="scene-buttons">
+<button type="button" aria-label="Four seasons" aria-pressed="true"><i></i></button>
+<button type="button" aria-label="Rush hour" aria-pressed="false"><i></i></button>
+<button type="button" aria-label="Cargo port" aria-pressed="false"><i></i></button>
+<button type="button" aria-label="Airport" aria-pressed="false"><i></i></button>
+</div>
+<span class="scene-title" aria-hidden="true">Four seasons</span>
+<button type="button" class="motion-toggle" hidden aria-label="Pause scene previews" title="Pause scene previews"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+</div>
 <div class="wrap hero-body">
 <div class="copy intro">
-<div class="eyebrow"><i class="stripes"></i>Idle traffic tycoon</div>
+<div class="eyebrow"><i class="stripes"></i>Offline idle tycoon game</div>
 <h1 aria-label="Transport &amp; Toll.io: Tycoon">Transport<br><em>&amp; Toll.io</em></h1>
-<p>Start with one toll booth. Keep traffic moving as you expand into shipping and air travel.</p>
+<p>Every car pays a toll. Tap to open new lanes, clear traffic jams and build your way to an airport.</p>
 <div class="stores" id="download">
 <a href="https://apps.apple.com/app/id6849161716" aria-label="Download Transport and Toll.io on the App Store for iPhone and iPad"><img src="apple.svg" width="120" height="40" alt="Download on the App Store"></a>
 <a href="https://play.google.com/store/apps/details?id=com.seraphnexus.transportandtollio" aria-label="Get Transport and Toll.io on Google Play for Android"><img src="play.png" width="646" height="250" alt="Get it on Google Play"></a>
@@ -74,13 +87,56 @@
 </div>
 <div class="route" aria-hidden="true"><div class="lane"><div class="car"><svg viewBox="0 0 40 22"><rect x="5" width="8" height="22" rx="2" fill="#030912"/><rect x="27" width="8" height="22" rx="2" fill="#030912"/><path fill="#ffcb39" d="M2 3Q0 11 2 19L29 20Q40 20 40 14V8Q40 2 29 2Z"/><path fill="#182c40" d="M7 5l5 2v8l-5 2zM24 6l6-2q3 7 0 14l-6-2zM12 4h13l-4 2h-6zM12 18h13l-4-2h-6z"/><path stroke="white" stroke-width="2.5" d="M37 6v3m0 4v3"/><path stroke="#ff5a45" stroke-width="2.5" d="M2 5v4m0 4v4"/></svg></div></div></div>
 </section>
+<section class="guide" id="how-to-play" aria-labelledby="guide-title">
+<div class="wrap">
+<div class="eyebrow"><i class="stripes"></i>How to play</div>
+<h2 id="guide-title">From toll booth <em>to takeoff</em></h2>
+<ol class="steps">
+<li>
+<svg viewBox="0 0 180 80" fill="none" aria-hidden="true">
+<path d="M5 70H176" stroke="#52728d" stroke-width="2"/>
+<g class="taxi"><path fill="#ffbf23" d="M4 56l10-3 9-10h24l11 10 9 2q4 1 4 7v3H3Z"/><path fill="#253950" d="M19 53l6-7h9v7zm18 0v-7h9l8 7z"/><path stroke="white" stroke-width="3" d="M64 59h6"/>
+<g stroke="#a2bed0" fill="#0b1726" stroke-width="3"><circle cx="17" cy="64" r="5"/><circle cx="56" cy="64" r="5"/></g></g>
+<path d="M124 68V21H90V68" fill="#245276"/><path d="M96 28h22v21H96z" fill="#9ce1f9"/><path d="M86 14h42v10H86z" fill="#ffcb39"/>
+<g class="gate"><path d="M99 56h68" stroke="white" stroke-width="6"/><path d="M99 56h68" stroke="#ff7254" stroke-width="6" stroke-dasharray="9 9"/></g>
+<path d="M91 70V52h16v18" fill="#5289ad"/><circle cx="99" cy="56" r="3.5" fill="#08121e"/>
+<g class="fare"><circle cx="61" cy="23" r="11" fill="#ffca38"/><path d="M61 17v12m3-10h-5a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4h-5" stroke="#825322" stroke-width="1.6"/></g>
+</svg>
+<h3>Open your first booth</h3>
+<p>Start with a free booth. In this idle game, each car pays automatically. Watch the queue to see where your next upgrade will help.</p>
+</li>
+<li>
+<svg viewBox="0 0 180 80" fill="none" aria-hidden="true">
+<path d="M5 70H176" stroke="#52728d" stroke-width="2"/>
+<path d="M15 70V34h46v36" fill="#32658b"/><path d="M23 43h30v27H23Z" fill="#101f32"/><path d="M33 43v27M43 43v27" stroke="#5289ad" stroke-width="2"/>
+<path d="M8 25h60v11H8z" fill="#ffcb39"/><path d="M87 69V22q0-5 5-5h26q5 0 5 5v47" fill="#ccedff"/><rect x="93" y="23" width="24" height="15" rx="2" fill="#152f47"/><path class="meter" d="M97 31h16" stroke="#57e7be" stroke-width="5"/>
+<path d="M122 41c16 0 4 23 15 23s4-23 4-33l-7-8" stroke="#88acc8" stroke-width="5"/>
+<path d="M84 67h42" stroke="#5790bb" stroke-width="5"/>
+<g class="boost" stroke="#ffcb39" stroke-width="4"><path d="M151 27l10-9 10 9m-20 10 10-9 10 9"/></g>
+</svg>
+<h3>Choose your upgrades</h3>
+<p>Long lines? Tap to speed up the barrier or open another lane. Once traffic flows, give drivers a fuel stop and a car wash.</p>
+</li>
+<li>
+<svg viewBox="0 0 180 80" fill="none" aria-hidden="true">
+<path d="M5 70H176" stroke="#52728d" stroke-width="2"/>
+<path d="M16 57h75l-10 12H24Z" fill="#538caf"/><path d="M22 53V33h13v10h10v10Z" fill="#d2edff"/><path d="M50 51h29" stroke="#ffcb39" stroke-width="10"/><path d="M50 39h15" stroke="#ff7751" stroke-width="10"/>
+<path d="M100 69v-8h67v8" fill="#32658b"/><path d="M100 60h67" stroke="white" stroke-dasharray="4 9" stroke-width="2"/>
+<g class="takeoff"><g transform="rotate(-18 126 29)"><path fill="#ffcb39" d="M117 28 98 8h10l28 20"/><path fill="#e4f3ff" d="m88 16 8 1 10 9h44q10 0 14 8-4 4-15 4h-42l-16-6Z"/><path fill="#5e8db2" d="M119 33 101 49h10l29-16"/><path fill="#ffcb39" d="m88 16 8 1 10 9H90z"/><path d="M114 30h29" stroke="#1d4762" stroke-width="3" stroke-dasharray="3 4"/></g></g>
+</svg>
+<h3>Go beyond the highway</h3>
+<p>Put your toll income to work at the cargo port. Then build an airport and watch your first flight come in over the runway.</p>
+</li>
+</ol>
+</div></section>
 <section class="wrap faq" id="faq">
 <div><h2><i class="stripes"></i>FAQ</h2><a class="help" href="support.html">Game support <svg class="line"><use href="#arrow"/></svg></a></div>
 <div class="questions">
 <details open><summary>Is Transport &amp; Toll.io: Tycoon available on iOS?</summary>
 <p>Yes. Download Transport &amp; Toll.io: Tycoon for free on iPhone and iPad from the <a href="https://apps.apple.com/app/id6849161716">Apple App Store</a>. Android players can get it on <a href="https://play.google.com/store/apps/details?id=com.seraphnexus.transportandtollio">Google Play</a>. Availability varies by country and region.</p></details>
 <details><summary>Can I play without an internet connection?</summary><p>Yes. You can run your plaza, earn tolls and unlock new facilities offline. Progress saves on your device. Only optional rewarded videos need an internet connection during play.</p></details>
-<details><summary>How do I grow my plaza?</summary><p>Build your free booth and let the first cars through. When the queue gets long, speed up the barrier or open another lane. Add fuel stations, parking and a car wash, then expand into shipping and air travel.</p></details>
+<details><summary>How does it compare with tap tap games?</summary><p>You can upgrade a booth with a few taps. Once it’s running, the barrier lifts and tolls come in automatically. Spend the time between upgrades planning your next lane or checking on the port.</p></details>
+<details><summary>Which upgrade should I buy first?</summary><p>Watch the line at your busiest booth. If cars are waiting, a faster barrier lets more drivers through. If the lane is often empty, try raising the toll on the cars already passing. <a href="#how-to-play">See the beginner’s guide</a>.</p></details>
 <details><summary>Do I have to watch ads or buy upgrades?</summary><p>No. There are no in-app purchases. You can progress using the tolls you collect. If you choose to watch a video, you can see the reward before you start.</p></details>
 </div></section>
 </main>
