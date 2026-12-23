@@ -84,7 +84,7 @@ enhance($('#watch'),()=>{
   clip.src=$('#watch').href;
   clip.controls=true;
   clip.playsInline=true;
-  clip.setAttribute('aria-label','Toll plaza gameplay in blossom season, rain, snow and nighttime, with music and game sounds');
+  clip.setAttribute('aria-label','Toll plaza gameplay in blossom season, rain, snow and sunrise, with music and game sounds');
   openViewer('Four seasons',clip);
   clip.play().catch(()=>{clip.controls=true;});
 });
@@ -92,7 +92,7 @@ enhance($('#get'),()=>{
   const box=document.createElement('div');
   const text=document.createElement('p');
   text.className='download-info';
-  text.textContent='Choose your store to play Transport & Toll.io: Tycoon on iPhone, iPad or Android.';
+  text.textContent='Choose your store to play Toll Plaza Tycoon on iPhone, iPad or Android.';
   const stores=$('#download').cloneNode(true);
   stores.removeAttribute('id');
   box.append(text,stores);
