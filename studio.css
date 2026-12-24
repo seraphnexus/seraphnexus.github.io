@@ -1,0 +1,122 @@
+/* Studio opening. The game’s own navigation takes over at the plaza. */
+.mast{position:fixed;inset:0 0 auto;background:transparent;border:0;backdrop-filter:none;transition:background .25s,box-shadow .25s}
+.mast.glass,.mast:has(#nav.open){background:#0c0a1bef;backdrop-filter:blur(15px);box-shadow:0 1px #ffffff1a}
+.mast.game-nav{background:#08131ff5}
+.mast .bar{width:90%;transition:height .25s}
+.mast:not(.glass) .bar{height:clamp(78px,11.6svh,110px)}
+#home,.mast,.explore-games,.foot .brand{font-family:DM,Arial,sans-serif}
+.mast .brand,.foot .brand{gap:10px;font:800 .96rem/1 DM,Arial,sans-serif;letter-spacing:.15em;color:#faf7ff}
+.mast .brand svg,.foot .brand svg{color:#eee5ff;width:53px;height:auto;aspect-ratio:80/48;flex:none}
+.mast:not(.glass) .brand{text-shadow:0 1px 9px #09071a}
+.mast:not(.game-nav) .cta{color:#fff;background:#15102866;border:1px solid #ffffff68;border-radius:40px;gap:10px;font:600 .92rem/1 DM,Arial,sans-serif;padding:12px 19px;text-transform:none;letter-spacing:0;backdrop-filter:blur(12px);text-shadow:0 1px 6px #20133777}
+.mast:not(.game-nav) .cta:hover,#sky-motion:hover{background:#392650b3;border-color:#fff9}
+.mast:not(.game-nav) .cta svg{width:18px;height:18px}
+.studio-nav{position:absolute;left:50%;transform:translateX(-50%);gap:3vw;margin:0;height:42px}
+.studio-nav a,.studio-nav a[aria-current]{color:#faf7ff;font:500 .97rem/1 DM,Arial,sans-serif;text-shadow:0 1px 8px #080616}
+.studio-nav a:after,.studio-nav a[aria-current]:after{content:"";position:absolute;inset:auto 0 2px;height:1px;background:#eee1ff;transform:scaleX(0);transition:transform .28s}
+.studio-nav a[aria-current]:after,.studio-nav a:hover:after{transform:scaleX(1)}
+.studio-nav:has(a:hover) a:not(:hover):after{transform:scaleX(0)}
+.mast.game-nav .studio-nav{display:none}
+@media(min-width:801px){.mast:not(.game-nav) #nav{display:none}}
+@media(min-width:801px) and (max-width:1030px){.mast.game-nav .brand{font-size:.78rem;gap:6px}.mast.game-nav .brand svg{width:38px}.mast.game-nav #nav{gap:15px;margin:0}.mast.game-nav #nav a{font-size:.85rem}}
+#home{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:100vh;min-height:100svh;padding:clamp(112px,13svh,154px) 8% clamp(90px,9svh,130px);background:#090914;color:#faf8ff;font-weight:500}
+.moonrise,.starlight,#home:after{position:absolute;pointer-events:none;z-index:-1}
+.moonrise{inset:-2%;background:linear-gradient(90deg,#06061399,transparent 65%),url(sky.webp) 58% 42%/cover no-repeat;transform:translate3d(var(--x,0px),var(--y,0px),0);transition:transform 1.6s ease-out}
+#home:after{content:"";inset:0;background:linear-gradient(#09091455,transparent 18%,transparent 77%,#090914ee 98%,var(--ink))}
+.starlight{inset:0;animation:stars 15s ease-in-out infinite alternate}
+.starlight i{position:absolute;width:var(--size);height:var(--size);background:#fff1ff;box-shadow:0 0 4px 1px #e5baff80,0 0 12px #b26cff66;border-radius:100%}
+@keyframes stars{0%{transform:translateY(2%);opacity:.54}50%{opacity:1}100%{transform:translate(1%,-2%);opacity:.74}}
+.studio-label,.discover{display:flex;align-items:center;gap:15px;font-size:.8rem;line-height:1.45;text-transform:uppercase;letter-spacing:.21em;font-weight:800;color:#d5bbff}
+.studio-label:before{content:"";width:40px;height:1px;background:currentColor;flex:none}
+.wordmark{font:normal clamp(5.7rem,min(10.7vw,17svh),13.2rem)/.86 "Times New Roman",Times,serif;letter-spacing:-.055em;margin:.235em 0 .35em;text-transform:none}
+.wordmark span{display:block;width:max-content;padding:.12em .12em .15em .04em;margin:-.12em -.12em -.15em -.04em}
+.wordmark span+span{margin-top:-.27em}
+@supports(background-clip:text){.wordmark span{background:linear-gradient(160deg,#fff 31%,#dfceff 94%);background-clip:text;color:transparent}}
+.explore-games{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;background:linear-gradient(115deg,#f1eaff,#d2b6ff);box-shadow:inset 0 1px 1px white,0 8px 36px #ad82fb24;color:#171126;width:max-content;padding:16px 27px;border-radius:45px;font-size:1rem;line-height:1.4;font-weight:800;transition:transform .3s,box-shadow .3s}
+.explore-games:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff91,transparent 65%);transform:translateX(-110%);pointer-events:none}
+.explore-games:hover{transform:translateY(-2px);box-shadow:0 0 32px #bd90ff60}
+.explore-games:hover:after{transition:transform .75s;transform:translateX(110%)}
+.sky-controls{display:flex;justify-content:space-between;align-items:center;position:absolute;left:5%;right:5%;bottom:max(30px,env(safe-area-inset-bottom))}
+.discover{font-size:.77rem;color:#e4ddf1;min-height:44px}
+.discover span{display:flex;justify-content:center;width:18px;height:28px;border:1px solid;border-radius:14px;padding:5px}
+.discover span:before{content:"";width:2px;height:6px;background:white;animation:wheel 1.8s infinite}
+@keyframes wheel{to{transform:translateY(9px);opacity:0}}
+#sky-motion:not([hidden]){display:grid;place-items:center;width:44px;height:44px;color:white;backdrop-filter:blur(12px);background:#100f223d;border-radius:50%;border:1px solid #fff6}
+#home:is(.resting,.out-of-view) .starlight,#home:is(.resting,.out-of-view) .discover span:before{animation-play-state:paused}
+#home.resting .moonrise{transform:none;transition:none}
+#home :focus-visible,.mast :focus-visible{outline-color:#f4ddff}
+#overview{scroll-margin-top:-1px}
+#analytics-choice{background:#100e20f2;color:#f8f5ff;border-color:#e1d6ff42;backdrop-filter:blur(20px)}
+#analytics-choice p{color:#e1dcec}
+#analytics-choice a{color:#dbc1ff}
+#analytics-choice button{background:#29223d;border-color:#cebbeb70}
+#analytics-choice button:hover,#analytics-choice button:focus-visible{border-color:#fff;color:#fff}
+@media(min-width:801px){body:has(#analytics-choice:not([hidden])) .sky-controls{right:calc(4% + 391px)}}
+@media(max-aspect-ratio:1/1){
+  #home{align-items:flex-end;padding-bottom:clamp(94px,13svh,150px)}
+  .moonrise{background:linear-gradient(0deg,#090914 30%,transparent 60%),url(sky.webp) 85% top/auto 70% no-repeat}
+  #home:after{background:linear-gradient(#090914a1,transparent 20%,transparent 43%,#0909148c 61%,transparent 75%,transparent 95%,var(--ink))}
+  .wordmark{font-size:min(21vw,13svh);margin:.26em 0 .36em}
+}
+@media(max-width:800px){
+  .mast .bar,.mast:not(.glass) .bar{height:74px;gap:12px}
+  .mast .brand,.foot .brand{gap:7px;font-size:clamp(.68rem,2.8vw,.87rem);letter-spacing:.115em}
+  .mast .brand svg,.foot .brand svg{width:clamp(31px,8.4vw,42px)}
+  .mast .cta,.mast:not(.game-nav) .cta{padding:11px 15px;font-size:.85rem;gap:7px}
+  .mast:not(.game-nav) .cta svg{width:15px;height:15px}
+  .mast #menu{padding:8px 5px;text-shadow:0 1px 5px #090914;filter:drop-shadow(0 1px 4px #090914)}
+  #nav{background:#100d20f7}
+  .studio-label{font-size:clamp(.65rem,2.65vw,.8rem);letter-spacing:.17em;gap:10px}
+  .studio-label:before{width:28px}
+  .sky-controls{bottom:max(18px,env(safe-area-inset-bottom));left:8%;right:7%}
+  .discover{font-size:.68rem;letter-spacing:.16em;gap:11px}
+  .explore-games{font-size:.97rem;padding:14px 24px}
+  body:has(#analytics-choice:not([hidden])) .sky-controls{bottom:185px}
+  body:has(#analytics-choice:not([hidden])) #home{padding-bottom:240px}
+  #analytics-choice{width:92%;max-width:465px;padding:13px 15px;font-size:14px;line-height:1.32}
+  #analytics-choice strong{font-size:15px}
+  #analytics-choice p{margin:4px 0 9px}
+}
+@media(max-width:390px){.mast .cta .line{display:none}.mast .bar,.mast:not(.glass) .bar{gap:6px}.mast:not(.game-nav) .cta{padding:10px 12px}}
+@media(max-height:595px) and (orientation:landscape){
+  #home{padding-block:76px 65px}
+  .wordmark{font-size:min(10.8vw,15svh)}
+  .sky-controls{bottom:8px;left:8%}
+  .explore-games{padding:10px 19px;font-size:.9rem}
+  .studio-label,.discover{font-size:.66rem}
+  .mast .bar,.mast:not(.glass) .bar{height:60px}
+  body:has(#analytics-choice:not([hidden])) #home{padding-bottom:65px}
+  body:has(#analytics-choice:not([hidden])) .sky-controls{bottom:8px;right:55%}
+  body:has(#analytics-choice:not([hidden])) .moonrise{background-size:cover}
+  #analytics-choice{max-width:45%;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.starlight,.discover span:before{animation:none}.moonrise{transform:none}}
+@media(max-width:800px){
+  :root{--bar:74px}
+  .mast #nav a{font-size:1rem}
+}
+@media(max-width:800px) and (orientation:portrait){
+  body:has(#analytics-choice:not([hidden])) .moonrise{
+    background-image:linear-gradient(to bottom,transparent 23%,#0909146b 37%,#090914 58%),url(sky.webp);
+    background-size:100% 100%,auto 59%;
+  }
+  body:has(#analytics-choice:not([hidden])) .signature{text-shadow:0 1px 14px #08051f}
+  body:has(#analytics-choice:not([hidden])) .wordmark{font-size:min(21vw,11.8svh);text-shadow:none;filter:drop-shadow(0 2px 12px #0a06178f)}
+  body:has(#analytics-choice:not([hidden])) .studio-label{color:#efe2ff}
+  body:has(#analytics-choice:not([hidden])) #home{padding-bottom:clamp(225px,28svh,260px)}
+  body:has(#analytics-choice:not([hidden])) .sky-controls{bottom:clamp(173px,21.5svh,194px)}
+}
+@media(max-width:800px) and (orientation:portrait) and (max-height:710px){
+  body:has(#analytics-choice:not([hidden])) #home{padding-bottom:196px}
+  body:has(#analytics-choice:not([hidden])) .discover{display:none}
+  body:has(#analytics-choice:not([hidden])) .sky-controls{inset:auto 6% 199px auto}
+  body:has(#analytics-choice:not([hidden])) .explore-games{padding-inline:18px;font-size:.9rem}
+  body:has(#analytics-choice:not([hidden])) .moonrise{background-image:linear-gradient(to bottom,transparent 20%,#0909148c 32%,#090914 58%),url(sky.webp)}
+}
+@media(max-width:800px) and (orientation:landscape){
+  body:has(#analytics-choice:not([hidden])) .moonrise{background-size:cover}
+  body:has(#analytics-choice:not([hidden])) #home{padding-bottom:75px}
+  body:has(#analytics-choice:not([hidden])) .sky-controls{bottom:12px;right:56%}
+  .wordmark{font-size:min(12vw,16svh)}
+  #analytics-choice{max-width:46%}
+}

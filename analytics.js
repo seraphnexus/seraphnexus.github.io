@@ -85,13 +85,14 @@
     banner.hidden = protectedMode || choice !== null;
   });
   function track(e) {
-    if (!active || e.defaultPrevented || (e.type === 'auxclick' && e.button !== 1)) return;
+    if (!active || (e.type === 'auxclick' && e.button !== 1)) return;
     const a = e.target.closest('a[href]');
     if (!a) return;
     if (a.id === 'get') {
       gtag('event', 'play_free_click');
       return;
     }
+    if (e.defaultPrevented) return;
     const url = new URL(a.href);
     let store;
     if (url.origin === 'https://play.google.com' && url.pathname === '/store/apps/details' &&
@@ -99,7 +100,7 @@
     else if (url.origin === 'https://apps.apple.com' && url.pathname.endsWith('/id6849161716')) store = 'app_store';
     else return;
     // Never block navigation, even if a content blocker stops the tag.
-    const placement = a.closest('#download') ? 'hero' : a.closest('#faq') ? 'faq' : 'support';
+    const placement = a.closest('#download') ? 'hero' : a.closest('#faq') ? 'faq' : a.closest('#overlay') ? 'play_free' : 'support';
     gtag('event', 'download_click', { store, placement, link_domain: url.hostname });
   }
   document.addEventListener('click', track);
