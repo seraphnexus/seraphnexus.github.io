@@ -1,6 +1,8 @@
 <!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy · Toll Plaza Tycoon · Seraph Nexus</title>
+<link rel="stylesheet" href="analytics.css">
+<script defer src="analytics.js"></script>
 <style>
 body{color:#172b3e;background:#f9f8f4;margin:0;font:17px/1.65 system-ui,sans-serif}
 main{max-width:43rem;margin:auto;padding:2.75rem 6vw 6rem;overflow-wrap:anywhere}
@@ -13,7 +15,12 @@ header div{max-width:43rem;margin:auto}header span{color:#fff;font-weight:500;le
 <h1>Privacy Policy</h1>
 <p>Application: Toll Plaza Tycoon</p>
 <p>Developer: Seraph Nexus</p>
-<p>Effective Date: December 18, 2026</p>
+<p>Effective Date: December 24, 2026</p>
+<h2 id="website">Website analytics</h2>
+<p>If you allow analytics cookies, we use Google Analytics on seraphnexus.github.io to count visitors, pages viewed and clicks on Play free, Google Play and App Store links. These clicks tell us which links people use. They cannot confirm an installation.</p>
+<p>Google processes browser and device information, the referring site, approximate location and cookie identifiers. We set analytics cookies for up to 90 days from your latest visit. We disable advertising personalization and Google signals. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from partner sites</a>.</p>
+<p>We remember your choice in this browser’s local storage. You can decline or change it at any time. Declining stops future collection and clears our analytics cookies. The site and store links work either way. We also honor Global Privacy Control.</p>
+<p><button type="button" id="analytics-settings" hidden>Cookie settings</button></p>
 <h2>1. Introduction</h2>
 <p>Seraph Nexus respects your privacy and is committed to protecting your personal information. This Privacy Policy explains how information may be collected, used, stored, and shared when you access or play Toll Plaza Tycoon.</p>
 <p>This policy applies to supported versions of the game distributed through the Google Play Store and Apple App Store.</p>
@@ -144,4 +151,9 @@ header div{max-width:43rem;margin:auto}header span{color:#fff;font-weight:500;le
 <p>Application: Toll Plaza Tycoon</p>
 <p>Email: <a href="mailto:seraphnexus.help@gmail.com">seraphnexus.help@gmail.com</a></p>
 <p>© 2026 Seraph Nexus. All rights reserved.</p>
-</main></body></html>
+</main><aside id="analytics-choice" aria-labelledby="analytics-title" hidden>
+<strong id="analytics-title">Allow analytics cookies?</strong>
+<p>Google Analytics helps us count visits and see which game store links people use. <a href="privacy.html#website">Privacy details</a></p>
+<div><button type="button" data-decline>Decline</button><button type="button" data-allow>Allow</button></div>
+</aside>
+</body></html>

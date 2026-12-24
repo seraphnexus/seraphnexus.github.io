@@ -11,6 +11,8 @@
 <link rel="preload" href="barlow.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="road.css?v=2">
 <script defer src="motion.js"></script>
+<link rel="stylesheet" href="analytics.css">
+<script defer src="analytics.js"></script>
 </head>
 <body class="support">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -64,5 +66,10 @@
 <div class="wrap back-game"><img src="icon.png" width="56" height="56" alt=""><div><h3>Toll Plaza Tycoon</h3><p>Play free on <a href="https://apps.apple.com/app/id6849161716">iPhone and iPad</a> or <a href="https://play.google.com/store/apps/details?id=com.seraphnexus.transportandtollio">Android</a>.</p></div><a class="help" href="./#gameplay">See gameplay <svg class="line"><use href="#arrow"/></svg></a></div>
 </main>
 <footer><div class="wrap foot"><a href="./" class="brand"><svg aria-hidden="true"><use href="#wing"/></svg>Seraph Nexus</a><small>© 2026 Seraph Nexus</small>
-<div><a href="./">Game</a><a href="privacy.html">Privacy</a><a href="https://www.youtube.com/@Seraph-Nexus">YouTube ↗</a></div></div></footer>
+<div><a href="./">Game</a><a href="privacy.html">Privacy</a><button type="button" id="analytics-settings" hidden>Cookie settings</button><a href="https://www.youtube.com/@Seraph-Nexus">YouTube ↗</a></div></div></footer>
+<aside id="analytics-choice" aria-labelledby="analytics-title" hidden>
+<strong id="analytics-title">Allow analytics cookies?</strong>
+<p>Google Analytics helps us count visits and see which game store links people use. <a href="privacy.html#website">Privacy details</a></p>
+<div><button type="button" data-decline>Decline</button><button type="button" data-allow>Allow</button></div>
+</aside>
 </body></html>

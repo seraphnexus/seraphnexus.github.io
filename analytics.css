@@ -1,0 +1,9 @@
+.foot div{flex-wrap:wrap}
+#analytics-settings{font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;border:0;background:none;padding:0}
+#analytics-choice{box-sizing:border-box;position:fixed;z-index:9;bottom:max(14px,env(safe-area-inset-bottom));right:4%;width:min(375px,92%);max-height:78dvh;overflow:auto;color:#fff;background:#101e30;border:1px solid #476075;border-radius:16px;box-shadow:0 10px 36px #0005;padding:18px;font:15px/1.45 DM,system-ui,sans-serif}
+#analytics-choice strong{font-size:17px}
+#analytics-choice p{margin:6px 0 14px;color:#d2deeb}
+#analytics-choice a{color:#ffcb39;text-decoration:underline;text-underline-offset:3px}
+#analytics-choice div{display:flex;gap:10px}
+#analytics-choice button{flex:1;padding:9px;border:1px solid #98afc7;min-height:44px;border-radius:9px;background:#1a3047;color:white;cursor:pointer;font:inherit;font-weight:700}
+#analytics-choice button:hover,#analytics-choice button:focus-visible{border-color:#ffcb39;color:#ffcb39}
