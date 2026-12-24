@@ -28,10 +28,16 @@
     loaded = true;
     const referrer = document.referrer ? new URL(document.referrer).origin : '';
     gtag('config', id, {
+      send_page_view: false,
       allow_google_signals: false, allow_ad_personalization_signals: false,
       page_location: location.origin + location.pathname, page_referrer: referrer,
       cookie_domain: 'none', cookie_expires: 60 * 60 * 24 * 90,
       cookie_flags: 'SameSite=Lax;Secure'
+    });
+    // Count one visit to this page after opt-in, independent of enhanced measurement.
+    gtag('event', 'page_view', {
+      send_to: id, page_title: document.title,
+      page_location: location.origin + location.pathname, page_referrer: referrer
     });
     const tag = document.createElement('script');
     tag.async = true;
