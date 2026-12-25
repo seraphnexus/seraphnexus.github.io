@@ -100,7 +100,7 @@
     else if (url.origin === 'https://apps.apple.com' && url.pathname.endsWith('/id6849161716')) store = 'app_store';
     else return;
     // Never block navigation, even if a content blocker stops the tag.
-    const placement = a.closest('#download') ? 'hero' : a.closest('#faq') ? 'faq' : a.closest('#overlay') ? 'play_free' : 'support';
+    const placement = a.closest('#challenge-store') ? 'lane_challenge' : a.closest('#download') ? 'hero' : a.closest('#faq') ? 'faq' : a.closest('#overlay') ? 'play_free' : 'support';
     gtag('event', 'download_click', { store, placement, link_domain: url.hostname });
   }
   document.addEventListener('click', track);
